@@ -430,6 +430,93 @@
 
   /* Skoggrønn: DM Serif Display har bare én vekt */
   h1,h2,h3,.brand,.hero-verse p,.pillar .num,.pillar .verse,.stat,.verse-band blockquote,.course-weeks b,.tool b,.article b,.price,.about-tag b,.signature{ font-weight:400; letter-spacing:-.01em; }
+
+  /* 1-til-1-veiledning */
+  .coach-hero{ position:relative; overflow:hidden; border-radius:40px; background:linear-gradient(150deg, #24493a 0%, #18241e 62%); color:#fff; display:grid; grid-template-columns:1.12fr .88fr; align-items:stretch; box-shadow:0 50px 90px -45px rgba(16,34,26,.85); }
+  .coach-hero::before{ content:""; position:absolute; inset:0; background:radial-gradient(42% 60% at 78% 38%, rgba(226,189,114,.34), transparent 70%), radial-gradient(40% 55% at 0% 100%, rgba(63,122,90,.5), transparent 70%); pointer-events:none; }
+  .coach-hero > *{ position:relative; }
+  .coach-text{ padding:72px 0 72px 72px; }
+  .coach-text .eyebrow{ color:#a9d4b9; }
+  .coach-text h2{ color:#fff; font-size:clamp(34px, 4.4vw, 54px); }
+  .coach-hero::before{ animation:coachGlow 9s ease-in-out infinite alternate; }
+  @keyframes coachGlow{ from{ opacity:.7; transform:scale(1); } to{ opacity:1; transform:scale(1.08); } }
+  .coach-text h2{ hyphens:manual; -webkit-hyphens:manual; }
+  .coach-text h2 em{ color:var(--gull-2); white-space:nowrap; }
+  .coach-text .lead{ color:rgba(255,255,255,.82); margin-top:20px; max-width:520px; }
+  .coach-checks{ list-style:none; padding:0; margin:28px 0 0; display:grid; gap:12px; }
+  .coach-checks li{ opacity:0; transform:translateX(-14px); transition:opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1); }
+  .coach-hero.in .coach-checks li{ opacity:1; transform:none; }
+  .coach-hero.in .coach-checks li:nth-child(1){ transition-delay:.35s; } .coach-hero.in .coach-checks li:nth-child(2){ transition-delay:.5s; } .coach-hero.in .coach-checks li:nth-child(3){ transition-delay:.65s; }
+  .coach-checks li{ display:flex; gap:12px; align-items:flex-start; font-size:16px; color:rgba(255,255,255,.92); }
+  .coach-checks .i{ width:22px; height:22px; padding:4px; border-radius:50%; background:rgba(226,189,114,.2); color:var(--gull-2); stroke-width:3; margin-top:1px; }
+  .coach-actions{ display:flex; flex-wrap:wrap; gap:12px; margin-top:34px; }
+  .coach-actions .btn-primary{ background:var(--gull-2); color:#1f160c; box-shadow:0 16px 34px -16px rgba(226,189,114,.75); }
+  .coach-actions .btn-primary:hover{ background:#ecc985; }
+  .coach-actions .btn-ghost{ background:rgba(255,255,255,.08); color:#fff; box-shadow:inset 0 0 0 1px rgba(255,255,255,.22); }
+  .coach-photo{ display:flex; align-items:flex-end; justify-content:center; min-height:100%; }
+  .coach-photo::before{ content:""; position:absolute; left:50%; bottom:-8%; width:88%; aspect-ratio:1; transform:translateX(-50%); border-radius:50%; background:radial-gradient(circle, rgba(255,255,255,.12), rgba(255,255,255,0) 68%); }
+  .coach-photo img{ position:relative; width:min(100%, 300px); height:auto; animation:bob 7s ease-in-out infinite; -webkit-mask-image:linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%); mask-image:linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%); }
+  .coach-tag{ animation:bob 6s ease-in-out 1.2s infinite; left:8%; bottom:56px; padding:14px 18px; color:var(--ink); font-size:13.5px; display:flex; gap:12px; align-items:center; z-index:2; }
+  .coach-tag b{ display:block; font-family:'DM Serif Display', serif; font-size:17px; font-weight:600; line-height:1.1; }
+  .coach-tag .tile{ width:38px; height:38px; border-radius:12px; }
+  .coach-tag .tile .i{ width:19px; height:19px; }
+  .coach-areas{ display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-top:22px; }
+  .coach-area{ background:var(--card); border-radius:26px; overflow:hidden; box-shadow:var(--shadow); transition:opacity .8s cubic-bezier(.2,.7,.2,1), transform .6s cubic-bezier(.2,.7,.2,1), box-shadow .35s; display:flex; flex-direction:column; }
+  .coach-area:hover{ transform:translateY(-6px); box-shadow:0 2px 4px rgba(40,28,20,.05), 0 34px 60px -30px rgba(30,50,40,.55); }
+  .ca-img{ aspect-ratio:4/3; overflow:hidden; position:relative; }
+  .ca-img img{ width:100%; height:100%; object-fit:cover; transform:scale(1.14); transition:transform 1.8s cubic-bezier(.2,.7,.2,1); }
+  .coach-area.in .ca-img img{ transform:scale(1); }
+  .coach-area:hover .ca-img img{ transform:scale(1.07); transition-duration:.9s; }
+  .ca-img::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg, transparent 55%, rgba(16,30,22,.28)); }
+  .ca-body{ padding:0 24px 28px; position:relative; }
+  .ca-body .tile{ margin-top:-26px; position:relative; z-index:1; box-shadow:0 0 0 5px var(--card); transition:transform .35s; }
+  .coach-area:hover .ca-body .tile{ transform:rotate(-6deg) scale(1.06); }
+  .coach-area b{ display:block; font-family:'DM Serif Display', serif; font-size:23px; font-weight:600; margin-top:16px; letter-spacing:-.01em; }
+  .coach-area p{ color:var(--ink-2); font-size:15px; margin-top:8px; }
+  .coach-flow{ margin-top:22px; background:var(--card); border-radius:32px; padding:52px 48px 48px; box-shadow:var(--shadow); }
+  .cflow-head{ display:flex; justify-content:space-between; align-items:flex-end; gap:20px; flex-wrap:wrap; margin-bottom:40px; }
+  .cflow-head h3{ font-size:clamp(28px, 3.2vw, 36px); font-weight:500; }
+  .cflow-head .eyebrow{ margin-bottom:12px; }
+  .cflow-steps{ display:grid; grid-template-columns:repeat(4,1fr); gap:28px; position:relative; }
+  .cflow-steps::before{ content:""; position:absolute; top:21px; left:22px; right:22px; height:2px; transform-origin:left; transform:scaleX(0); transition:transform 1.6s cubic-bezier(.4,.1,.2,1) .2s; background:linear-gradient(90deg, var(--lilla-soft), var(--gull-soft)); }
+  .coach-flow.in .cflow-steps::before{ transform:none; }
+  .cflow-step{ position:relative; }
+  .cflow-step .n, .cflow-step b, .cflow-step p{ opacity:0; transform:translateY(10px); transition:opacity .5s ease, transform .5s cubic-bezier(.2,.7,.2,1); }
+  .cflow-step .n{ transform:scale(.4); transition:opacity .4s ease, transform .55s cubic-bezier(.3,1.6,.5,1); }
+  .coach-flow.in .cflow-step .n, .coach-flow.in .cflow-step b, .coach-flow.in .cflow-step p{ opacity:1; transform:none; }
+  .coach-flow.in .cflow-step:nth-child(1) > *{ transition-delay:.25s; } .coach-flow.in .cflow-step:nth-child(2) > *{ transition-delay:.6s; } .coach-flow.in .cflow-step:nth-child(3) > *{ transition-delay:.95s; } .coach-flow.in .cflow-step:nth-child(4) > *{ transition-delay:1.3s; }
+  .cflow-step .n{ width:44px; height:44px; border-radius:50%; display:grid; place-items:center; background:var(--lilla); color:#fff; font-family:'DM Serif Display', serif; font-size:20px; box-shadow:0 0 0 6px var(--card); }
+  .cflow-step:last-child .n{ background:var(--gull); }
+  .cflow-step b{ display:block; font-size:17px; margin-top:18px; }
+  .cflow-step p{ color:var(--ink-2); font-size:15px; margin-top:6px; }
+  @media (prefers-reduced-motion: reduce){
+    .coach-hero::before, .coach-photo img, .coach-tag{ animation:none; }
+    .coach-checks li, .cflow-step .n, .cflow-step b, .cflow-step p{ opacity:1; transform:none; transition:none; }
+    .cflow-steps::before, .ca-img img{ transform:none; transition:none; }
+  }
+  .coach-note{ max-width:760px; margin:28px auto 0; text-align:center; color:var(--muted); font-size:14.5px; }
+  @media (max-width:1020px){
+    .coach-hero{ grid-template-columns:1fr; }
+    .coach-text{ padding:56px 40px 10px; }
+    .coach-photo img{ width:min(64%, 260px); }
+    .coach-tag{ left:auto; right:6%; bottom:34px; }
+    .coach-areas{ grid-template-columns:1fr 1fr; }
+    .cflow-steps{ grid-template-columns:1fr 1fr; row-gap:34px; }
+    .cflow-steps::before{ display:none; }
+  }
+  @media (max-width:600px){
+    .coach-hero{ border-radius:30px; }
+    .coach-text{ padding:42px 24px 6px; }
+    .coach-actions .btn{ width:100%; }
+    .coach-tag{ right:4%; bottom:22px; }
+    .coach-areas{ grid-template-columns:1fr; }
+    .coach-flow{ padding:36px 24px; border-radius:28px; }
+    .cflow-steps{ grid-template-columns:1fr; gap:26px; }
+    .cflow-steps::before{ display:block; top:22px; bottom:22px; left:21px; right:auto; width:2px; height:auto; transform-origin:top; transform:scaleY(0); background:linear-gradient(180deg, var(--lilla-soft), var(--gull-soft)); }
+    .cflow-step{ padding-left:64px; }
+    .cflow-step .n{ position:absolute; left:0; top:0; }
+    .cflow-step b{ margin-top:8px; }
+  }
 </style>
 </head>
 <body>
@@ -474,6 +561,7 @@
     <nav class="nav-links" id="navLinks">
       <a href="#slik">Slik fungerer det</a>
       <a href="#appen">Appen</a>
+      <a href="#veiledning">1-til-1</a>
       <a href="#om">Om meg</a>
       <a href="#kontakt">Kontakt</a>
       <a class="btn btn-primary" href="https://tro-og-livsstil.mvt.so/" target="_blank" rel="noopener">Last ned appen</a>
@@ -651,6 +739,54 @@
     </div>
   </section>
 
+
+  <!-- 1-TIL-1-VEILEDNING -->
+  <section id="veiledning">
+    <div class="wrap">
+      <div class="coach-hero reveal">
+        <div class="coach-text">
+          <span class="eyebrow">1-til-1-veiledning</span>
+          <h2>Personlig veiledning med meg som <em>livsstilscoach</em></h2>
+          <p class="lead">Noen ganger trenger du mer enn en app. I 1-til-1-veiledning ser vi på hele livet ditt sammen – troen, helsen, maten og hverdagen – og lager en plan som passer akkurat deg.</p>
+          <ul class="coach-checks">
+            <li><svg class="i"><use href="#i-check"/></svg>En plan laget for deg, rett i appen</li>
+            <li><svg class="i"><use href="#i-check"/></svg>Faste samtaler og oppfølging underveis</li>
+            <li><svg class="i"><use href="#i-check"/></svg>Tro, helse, kosthold og trening sett i sammenheng</li>
+          </ul>
+          <div class="coach-actions">
+            <a class="btn btn-primary" href="#kontakt" data-interest="1-til-1-veiledning">Book en uforpliktende samtale <svg class="i"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-ghost" href="#forlop">Slik foregår det</a>
+          </div>
+        </div>
+        <div class="coach-photo">
+          <img src="bilder/kjetil-utklipp.png" alt="Kjetil, livsstilscoach i Tro &amp; Livsstil" loading="lazy">
+          <div class="float coach-tag"><span class="tile t-gronn"><svg class="i"><use href="#i-cross"/></svg></span><span><b>Kjetil</b>Livsstilscoach</span></div>
+        </div>
+      </div>
+
+      <div class="coach-areas">
+        <div class="coach-area reveal"><div class="ca-img"><img src="bilder/veiledning-samtale.jpg" alt="Kvinne som skriver i notatbok ved vinduet" loading="lazy"></div><div class="ca-body"><div class="tile t-lilla"><svg class="i"><use href="#i-compass"/></svg></div><b>Personlig veiledning</b><p>Samtaler om det som betyr noe for deg: verdier, mål, motivasjon og hvordan troen kan prege hverdagen.</p></div></div>
+        <div class="coach-area reveal d1"><div class="ca-img"><img src="bilder/veiledning-helse.jpg" alt="Kvinne som løper i motlys" loading="lazy" style="object-position:50% 18%"></div><div class="ca-body"><div class="tile t-gull"><svg class="i"><use href="#i-hpulse"/></svg></div><b>Helseveiledning</b><p>Søvn, stress, energi og restitusjon. Vi følger vekt, midjemål, hvilepuls og HRV over tid.</p></div></div>
+        <div class="coach-area reveal d2"><div class="ca-img"><img src="bilder/mat-frokost.jpg" alt="Frokost med egg, avokado og grønnsaker" loading="lazy"></div><div class="ca-body"><div class="tile t-gronn"><svg class="i"><use href="#i-bowl"/></svg></div><b>Kosthold</b><p>Ekte mat skapt av Gud. En matplan med oppskrifter som passer deg og familien – uten strenge dietter.</p></div></div>
+        <div class="coach-area reveal d3"><div class="ca-img"><img src="bilder/trening-2.jpg" alt="Markløft med vektstang" loading="lazy"></div><div class="ca-body"><div class="tile t-lilla"><svg class="i"><use href="#i-dumbbell"/></svg></div><b>Trening og vaner</b><p>Et treningsprogram for formen, utstyret og tiden du har, og små vaner du klarer å holde på med.</p></div></div>
+      </div>
+
+      <div class="coach-flow reveal" id="forlop">
+        <div class="cflow-head">
+          <div><span class="eyebrow">Slik foregår det</span><h3>Et forløp i fire steg</h3></div>
+          <a class="btn btn-primary" href="#kontakt" data-interest="1-til-1-veiledning">Ta kontakt <svg class="i"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="cflow-steps">
+          <div class="cflow-step"><span class="n">1</span><b>Uforpliktende samtale</b><p>Vi tar en prat om hvor du står og hva du ønsker. Du binder deg ikke til noe.</p></div>
+          <div class="cflow-step"><span class="n">2</span><b>Kartlegging og mål</b><p>Vi ser på helse, mat, trening og hverdag, og setter mål du har lyst til å nå.</p></div>
+          <div class="cflow-step"><span class="n">3</span><b>Din plan i appen</b><p>Trening, måltider, vaner og oppgaver legges rett inn i appen – laget for deg.</p></div>
+          <div class="cflow-step"><span class="n">4</span><b>Oppfølging underveis</b><p>Faste samtaler, meldinger i appen og justeringer når livet endrer seg.</p></div>
+        </div>
+      </div>
+      <p class="coach-note reveal">Veiledningen er coaching, ikke behandling. Har du alvorlige helseplager, er fastlegen rett sted å starte.</p>
+    </div>
+  </section>
+
   <!-- BIBELVERS -->
   <section class="verse-band">
     <div class="wrap reveal">
@@ -725,7 +861,7 @@
     <div class="wrap about">
       <div class="about-photo reveal">
         <div class="frame"><img src="bilder/kjetil.jpg" alt="Kjetil" loading="lazy"></div>
-        <div class="float about-tag"><b>Kjetil</b>Veileder i Tro &amp; Livsstil</div>
+        <div class="float about-tag"><b>Kjetil</b>Livsstilscoach i Tro &amp; Livsstil</div>
       </div>
       <div class="reveal d1">
         <span class="eyebrow">Om meg</span>
@@ -733,7 +869,8 @@
         <p class="lead">Jeg har startet Tro &amp; Livsstil fordi jeg tror vi er skapt som hele mennesker – og at tro, tanker og kropp hører sammen.</p>
         <p style="color:var(--ink-2)">Trening, kosthold og helse er hverdagen min. Gode vaner bygges ikke på én dag, men med små steg, uke for uke. Det er det appen skal hjelpe deg med.</p>
         <div class="creds">
-          <span><svg class="i"><use href="#i-cross"/></svg>Kristen veileder</span>
+          <span><svg class="i"><use href="#i-cross"/></svg>Kristen livsstilscoach</span>
+          <span><svg class="i"><use href="#i-chat"/></svg><a href="#veiledning" style="text-decoration:none">1-til-1-veiledning</a></span>
         </div>
         <p class="signature">Kjetil</p>
       </div>
@@ -752,6 +889,7 @@
         <details class="reveal"><summary>Koster appen noe?</summary><p>Nei. Appen er gratis å laste ned.</p></details>
         <details class="reveal"><summary>Hva finnes i appen?</summary><p>Vanekalender, Bibelen som lyd, bønn og takknemlighet, treningsprogram, oppskrifter med handleliste og helsemålinger.</p></details>
         <details class="reveal"><summary>Er det et fellesskap?</summary><p>Ja. I appen er du sammen med andre kristne som også vil ta vare på troen, helsen og hverdagen. Det er ingen faste møter – du er med når det passer deg.</p></details>
+        <details class="reveal"><summary>Hva er 1-til-1-veiledning?</summary><p>Personlig oppfølging med meg som livsstilscoach – om tro, helse, kosthold, trening og vaner. Vi starter med en uforpliktende samtale. Veiledningen er coaching, ikke behandling; ved alvorlige helseplager er fastlegen rett sted.</p></details>
         <details class="reveal"><summary>Må jeg være i god form?</summary><p>Nei. Du starter der du er, enten du er helt nybegynner eller trener mye fra før.</p></details>
         <details class="reveal"><summary>Må jeg være kristen?</summary><p>Tro &amp; Livsstil bygger på kristen tro, og det preger innholdet. Du er hjertelig velkommen uansett hvor du står.</p></details>
       </div>
@@ -765,7 +903,7 @@
         <div>
           <span class="eyebrow">Kontakt</span>
           <h2>Har du <em style="color:var(--gull-2)">spørsmål?</em></h2>
-          <p class="lead">Lurer du på noe om appen? Skriv noen ord, så svarer jeg så fort jeg kan.</p>
+          <p class="lead">Lurer du på noe om appen, eller vil du høre mer om 1-til-1-veiledning? Skriv noen ord, så svarer jeg så fort jeg kan.</p>
           <a class="contact-line" href="mailto:tro.og.livsstil@gmail.com"><span><svg class="i"><use href="#i-mail"/></svg></span>tro.og.livsstil@gmail.com</a>
         </div>
         <form id="contactForm">
@@ -773,6 +911,7 @@
           <label>Det gjelder
             <select name="tilbud" id="interest">
               <option>Spørsmål om appen</option>
+              <option>1-til-1-veiledning</option>
               <option>Noe annet</option>
             </select>
           </label>
@@ -788,7 +927,7 @@
 <footer class="foot">
   <div class="wrap foot-row">
     <a class="brand" href="#"><span class="brand-mark"><svg viewBox="0 0 24 24"><path d="M12 3.5v17M6 9h12"/></svg></span>Tro &amp; Livsstil</a>
-    <nav><a href="#slik">Slik fungerer det</a><a href="#appen">Appen</a><a href="#last-ned">Last ned</a><a href="#kontakt">Kontakt</a></nav>
+    <nav><a href="#slik">Slik fungerer det</a><a href="#appen">Appen</a><a href="#veiledning">1-til-1-veiledning</a><a href="#last-ned">Last ned</a><a href="#kontakt">Kontakt</a></nav>
     <span>© <span id="yr"></span> Tro &amp; Livsstil</span>
   </div>
 </footer>
